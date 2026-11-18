@@ -1,0 +1,15 @@
+Ebola in DR Congo: mining sites and fruit bats
+==============================================
+
+Bat occurrence records
+  Monadjem A, Montauban C, Webala P, Laverty T, Bakwo-Fils E, Torrent L, Tanshi I, Kane A, Waldien D, Taylor P.
+  African bat database: curated data of occurrences, distributions and conservation metrics for sub-Saharan bats.
+  Scientific Data 2024;11:1309. doi:10.1038/s41597-024-04170-7
+  Data licence: CC BY 4.0 (figshare record). Living copy: https://github.com/kanead/Bat_database
+  Fetched on first use from the authors' copy; not redistributed here.
+
+Mining and mineral facilities
+  U.S. Geological Survey, Minerals Yearbook, Africa: table of major mineral industry facilities.
+  Licence to confirm before the table is added.
+
+The repository's own files (README, NOTICE, scripts, the Fieldwork project) are CC0-1.0.
