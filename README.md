@@ -1,6 +1,6 @@
 # Ebola in DR Congo: mining sites and fruit bats
 
-A worked example for [Fieldwork](https://github.com/digital-twin-ph/fieldwork). **In preparation: no data and no
+A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork). **In preparation: no data and no
 project yet.**
 
 *What this example asks, in a sentence: to be written by the example's author.*
