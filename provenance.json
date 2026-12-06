@@ -34,11 +34,16 @@
   "by": "scripts/build_project.mjs",
   "fieldwork": {
    "repository": "https://github.com/fieldwork-app/fieldwork",
-   "commit": "03a5fa9c",
-   "version": "0.217.0 (in development)"
+   "commit": "6a70d908",
+   "version": "0.218.0 (in development)"
   },
   "file": "fieldwork-project.json.gz",
-  "sha256": "191892520f2cf2cd924597c5e533854319012a002b8a0258bc46cb984e87c85e"
+  "sha256": "413157195b887deb9085e18186118d09476c5acea59c8155713f1f7c1d1c925a"
  },
- "doesNotEstablish": "That any work found is about Ebola, bats and mining together: nobody has read them, and the word mining matched data and text mining too. The counts are of what the sources held on 2026-12-06 (UTC)."
+ "doesNotEstablish": "That any work found is about Ebola, bats and mining together: seven were read on their title and abstract, by the example, to show how, and the rest by nobody; the word mining matched data and text mining too. The seven decisions and their classes are a draft for the practitioner's review. The counts are of what the sources held on 2026-12-06 (UTC).",
+ "classes": {
+  "file": "data/work-classes.csv",
+  "classes": 5,
+  "from": "Drafted 2026-12-06 from the search's three concepts, disease, reservoir and exposure, with another filovirus and a term matched in another sense; for the practitioner's review"
+ }
 }

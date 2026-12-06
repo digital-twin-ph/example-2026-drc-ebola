@@ -1,0 +1,6 @@
+class_id,class_name,class_description
+ebola,Ebola virus disease,"The disease, its virus, its outbreaks, or the response to them."
+other_filovirus,Another filovirus,"Marburg virus or another filovirus, not Ebola."
+bat_reservoir,Bats as reservoir hosts,"Bats as the animals a virus persists in: their species, ranges, roosts, infection or immunity."
+mining_exposure,Mining as human exposure,"Mines and miners: work underground or at artisanal sites as a way people meet a reservoir or a virus."
+not_on_topic,Not on the question,"A term matched in another sense, such as data mining, so the work is not about the question."
