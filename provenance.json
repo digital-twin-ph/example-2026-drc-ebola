@@ -1,0 +1,44 @@
+{
+ "what": "A literature search on Ebola, bats and mining, 2014 to 2024, in three sources, and the Fieldwork project that counts it by venue, year and country.",
+ "search": {
+  "by": "scripts/search.mjs",
+  "ran": "2026-12-06T00:40:16Z to 2026-12-06T00:40:41Z",
+  "terms": "data/terms.csv",
+  "years": [
+   2014,
+   2024
+  ],
+  "sources": {
+   "openalex": {
+    "sent": 958,
+    "reported": 958,
+    "requests": 5
+   },
+   "europe-pmc": {
+    "sent": 369,
+    "reported": 369,
+    "requests": 1
+   },
+   "pmc": {
+    "sent": 582,
+    "reported": 582,
+    "requests": 4
+   }
+  },
+  "works": 1283,
+  "abstractsRemoved": 971,
+  "file": "data/search.json.gz",
+  "sha256": "151d903a82d9787e6b7940b32a1f509cb5e2d6fd04aa867b7983cf0dedc76691"
+ },
+ "project": {
+  "by": "scripts/build_project.mjs",
+  "fieldwork": {
+   "repository": "https://github.com/fieldwork-app/fieldwork",
+   "commit": "03a5fa9c",
+   "version": "0.217.0 (in development)"
+  },
+  "file": "fieldwork-project.json.gz",
+  "sha256": "191892520f2cf2cd924597c5e533854319012a002b8a0258bc46cb984e87c85e"
+ },
+ "doesNotEstablish": "That any work found is about Ebola, bats and mining together: nobody has read them, and the word mining matched data and text mining too. The counts are of what the sources held on 2026-12-06 (UTC)."
+}

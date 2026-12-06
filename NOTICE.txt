@@ -12,4 +12,8 @@ Mining and mineral facilities
   U.S. Geological Survey, Minerals Yearbook, Africa: table of major mineral industry facilities.
   Licence to confirm before the table is added.
 
+The literature (data/search.json.gz, and the search in the Fieldwork project)
+  Works found by OpenAlex (data CC0), Europe PMC and PubMed Central (records under their services' terms, not
+  reviewed), searched 2026-12-06 (UTC). Abstracts removed: they are their publishers' text.
+
 The repository's own files (README, NOTICE, scripts, the Fieldwork project) are CC0-1.0.
