@@ -93,9 +93,16 @@ for (const [work, decision, reasons, classes] of read) {
 }
 appraise.params.appraisal = appraisal;
 
+// HEALTH FACILITIES NEAR THE BORDER WITH SOUTH SUDAN (the practitioner, 2026-12-21: "Can add that workflow to the Ebola
+// example"). Built through Fieldwork's interface, not here: tests/ebola-border-facilities-from-scratch.browser.mjs lays
+// out the steps, enters every input through its dialog, runs it and exports data/border-facilities-workflow.json.gz.
+// This only files it in the project, beside the literature.
+const border = JSON.parse(gunzipSync(readFileSync(join(root, 'data', 'border-facilities-workflow.json.gz'))).toString('utf8'));
+const borderWorkflow = {key: `${project}/w2`, document: {...border, projectId: project, workflowKey: `${project}/w2`}};
+
 const bundle = {schema: 'fieldwork/project-document/1', exportedAt: new Date().toISOString(), project: {schema: 'fieldwork/project/2', id: project,
-  name: 'Ebola in DR Congo: mining sites and fruit bats', subject: 'The literature on Ebola, bats and mining: which venues, how many a year, and the countries of its authors’ institutions',
-  workflows: [workflow.key], createdAt: '2026-12-06T00:00:00.000Z', changedAt: new Date().toISOString()}, workflows: [workflow]};
+  name: 'Ebola in DR Congo: mining sites and fruit bats', subject: 'The literature on Ebola, bats and mining: which venues, how many a year, and the countries of its authors’ institutions; and the health facilities near the border with South Sudan',
+  workflows: [workflow.key, borderWorkflow.key], createdAt: '2026-12-06T00:00:00.000Z', changedAt: new Date().toISOString()}, workflows: [workflow, borderWorkflow]};
 
 syncProjectManifest(workflow.document, true);
 validateWorkflow(workflow.document);
@@ -105,6 +112,13 @@ const failed = run.unfinished?.length ? run.unfinished.map(u => `${u.nodeId}: ${
 if (failed) throw new Error(`${workflow.document.name}: ${failed}`);
 console.log(`ran in ${Date.now() - t0} ms: ${workflow.document.name}`);
 for (const r of run.receipts) if (r.method && /deduplicate|group_table|appraise|appraised/.test(r.nodeId)) console.log(`  ${r.nodeId}: ${r.method.slice(0, 300)}`);
+validateWorkflow(borderWorkflow.document);
+const areas = borderWorkflow.document.nodes.filter(n => n.type === 'study_area').map(n => n.id);
+const ranBorder = await executeWorkflow(structuredClone(borderWorkflow.document),
+  async () => areas.map(id => ({subject: `urn:fieldwork:area:${id}`, predicate: 'urn:fieldwork:readyForSpatialAnalysis', object: 'true'})));
+const borderFailed = ranBorder.unfinished?.length ? ranBorder.unfinished.map(u => `${u.nodeId}: ${u.message}`).join('; ') : '';
+if (borderFailed) throw new Error(`${borderWorkflow.document.name}: ${borderFailed}`);
+console.log(`ran: ${borderWorkflow.document.name}`);
 const text = JSON.stringify(bundle);
 writeFileSync(join(root, 'fieldwork-project.json.gz'), gzipSync(text));
-console.log(`wrote fieldwork-project.json.gz: 1 workflow, ${(text.length / 1e6).toFixed(1)} MB as JSON`);
+console.log(`wrote fieldwork-project.json.gz: ${bundle.workflows.length} workflows, ${(text.length / 1e6).toFixed(1)} MB as JSON`);

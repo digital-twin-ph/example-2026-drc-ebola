@@ -1,5 +1,5 @@
 {
- "what": "A literature search on Ebola, bats and mining, 2014 to 2024, in three sources, and the Fieldwork project that counts it by venue, year and country.",
+ "what": "A literature search on Ebola, bats and mining, 2014 to 2024, in three sources, and the Fieldwork project that counts it by venue, year and country; and which health facilities are within 50 km of the border between DR Congo and South Sudan.",
  "search": {
   "by": "scripts/search.mjs",
   "ran": "2026-12-06T00:40:16Z to 2026-12-06T00:40:41Z",
@@ -45,5 +45,36 @@
   "file": "data/work-classes.csv",
   "classes": 5,
   "from": "Drafted 2026-12-06 from the search's three concepts, disease, reservoir and exposure, with another filovirus and a term matched in another sense; for the practitioner's review"
+ },
+ "borderFacilities": {
+  "by": "Fieldwork tests/ebola-border-facilities-from-scratch.browser.mjs, through the interface",
+  "fieldworkCommit": "a8d616b7 and later (batch-0.235)",
+  "file": "data/border-facilities-workflow.json.gz",
+  "boundaries": {
+   "repository": "https://github.com/digital-twin-ph/boundaries",
+   "commit": "b1ebf49",
+   "levels": [
+    "COD-ADM1-28894549",
+    "SSD-ADM1-48771326"
+   ]
+  },
+  "facilities": {
+   "COD": {
+    "file": "hotosm_cod_health_facilities_points_geojson.zip",
+    "bytes": 130534,
+    "sha256": "22df90c0f40fcb53ec4cdda2b3db58d76aede3c5bf9cd50692a254f02e3de5d4",
+    "kept": 84,
+    "nearTheBorder": 5
+   },
+   "SSD": {
+    "file": "hotosm_ssd_health_facilities_points_geojson.zip",
+    "bytes": 10133,
+    "sha256": "7444d837ce8bd2795209f3ca30a3392c828ca6ae60d188bc99431b6cd7465d49",
+    "kept": 241,
+    "nearTheBorder": 1
+   },
+   "retrieved": "2026-12-21"
+  },
+  "distanceM": 50000
  }
 }
